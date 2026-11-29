@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name">ChargeGuard</string>
+    <string name="app_subtitle">Smart battery charge monitor</string>
+
+    <!-- Theme Toggle -->
+    <string name="cd_toggle_theme_dark">Switch to dark theme</string>
+    <string name="cd_toggle_theme_light">Switch to light theme</string>
+    <string name="theme_light_label">Light</string>
+    <string name="theme_dark_label">Dark</string>
+
+    <!-- Master Monitoring Toggle -->
+    <string name="monitoring_status_active">Monitor Active</string>
+    <string name="monitoring_status_inactive">Monitor Off</string>
+    <string name="monitoring_button_turn_on">Turn On</string>
+    <string name="monitoring_button_turn_off">Turn Off</string>
+    <string name="monitoring_hint_active">You will be alerted when battery reaches %1$s%%</string>
+    <string name="monitoring_hint_waiting_charger">Armed • Connect charger to monitor up to %1$s%%</string>
+    <string name="monitoring_hint_charging_remaining">Monitoring to %1$s%% • %2$s%% remaining</string>
+    <string name="monitoring_hint_reached">Target charge level (%1$s%%) reached</string>
+    <string name="monitoring_hint_inactive">Turn on the monitor to receive battery charge alerts</string>
+
+    <!-- Battery Status -->
+    <string name="battery_charging_ac">Charging • AC Power</string>
+    <string name="battery_charging_usb">Charging • USB</string>
+    <string name="battery_charging_wireless">Charging • Wireless</string>
+    <string name="battery_charging_generic">Charging</string>
+    <string name="battery_full">Fully Charged</string>
+    <string name="battery_discharging">Unplugged</string>
+    <string name="battery_temp_format">%1$s°C</string>
+    <string name="battery_target_indicator">Target %1$s%%</string>
+
+    <!-- Target Percentage Card -->
+    <string name="target_section_title">Target Charge Level</string>
+    <string name="target_preset_health">80% Health</string>
+    <string name="target_preset_85">85%</string>
+    <string name="target_preset_90">90%</string>
+    <string name="target_preset_100">100% Full</string>
+    <string name="target_tip_optimal">Recommended for long-term battery health</string>
+    <string name="target_tip_balanced">Great balance between daily runtime and battery longevity</string>
+    <string name="target_tip_full">Alerts you as soon as your device reaches a full charge</string>
+
+    <!-- Alert Mode Card -->
+    <string name="alert_mode_title">Alert Style</string>
+    <string name="alert_mode_notification_title">Notification</string>
+    <string name="alert_mode_notification_desc">Standard alert banner with a brief tone</string>
+    <string name="alert_mode_alarm_title">Alarm Clock</string>
+    <string name="alert_mode_alarm_desc">Full-screen ringing alarm until dismissed</string>
+
+    <!-- Extra Options -->
+    <string name="option_vibration_title">Vibrate on Alert</string>
+    <string name="option_vibration_desc">Vibrate when the target percentage is reached</string>
+    <string name="option_only_charging_title">Only While Charging</string>
+    <string name="option_only_charging_desc">Avoid alerts during normal battery discharge</string>
+
+    <!-- Test & Alarm Controls -->
+    <string name="action_test_notification">Test Notification</string>
+    <string name="action_test_alarm">Test Alarm</string>
+    <string name="action_stop_alarm">Dismiss Alarm</string>
+    <string name="alarm_ringing_title">Charge Alarm Ringing</string>
+    <string name="alarm_ringing_subtitle">Your battery reached the target level. You can unplug your charger.</string>
+    <string name="alarm_test_ringing_subtitle">Alarm preview is currently ringing.</string>
+    <string name="alarm_screen_title">Target Charge Reached</string>
+    <string name="alarm_screen_test_title">Alarm Preview</string>
+    <string name="alarm_screen_subtitle">You can unplug your device now</string>
+    <string name="alarm_screen_target_badge">Target: %1$s%%</string>
+    <string name="alarm_screen_dismiss_hint">Tap below or unplug the charger to stop</string>
+
+    <!-- Permission Banner -->
+    <string name="permission_notif_title">Notification permission required</string>
+    <string name="permission_notif_desc">Allow notifications so ChargeGuard can alert you when charging completes.</string>
+    <string name="permission_notif_action">Allow</string>
+
+    <!-- Notifications & Channels -->
+    <string name="channel_alert_name">Charge Alerts</string>
+    <string name="channel_alert_desc">Notifications and alarms when your battery reaches the target percentage</string>
+    <string name="notif_alert_title">Battery Reached %1$s%%</string>
+    <string name="notif_alert_body">Your device reached the %1$s%% target. You can unplug your charger now.</string>
+    <string name="notif_alert_test_title">ChargeGuard Test Alert</string>
+    <string name="notif_alert_test_body">Your notifications and alert settings are working properly.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_battery_gauge">Battery gauge, currently at %1$s percent, target %2$s percent</string>
+    <string name="cd_alert_notification_icon">Notification alert icon</string>
+    <string name="cd_alert_alarm_icon">Alarm clock icon</string>
+    <string name="cd_power_icon">Monitor power icon</string>
+    <string name="cd_alarm_active_icon">Active alarm icon</string>
+    <string name="cd_test_alert_icon">Test alert icon</string>
+</resources>

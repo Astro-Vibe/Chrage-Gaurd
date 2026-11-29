@@ -1,0 +1,6 @@
+{
+  "name": "ChargeGuard",
+  "description": "Minimalist battery charge alert app with Light and Dark themes, custom target percentage, and notification or full-screen alarm options.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
