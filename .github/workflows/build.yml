@@ -24,7 +24,7 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Build Unsigned Release APK
+      - name: Build Signed Release APK
         run: |
           PROJECT_DIR=$(find . -maxdepth 3 -name "settings.gradle*" -exec dirname {} \; | head -n 1)
           if [ -z "$PROJECT_DIR" ]; then
@@ -32,23 +32,27 @@ jobs:
             exit 1
           fi
           cd "$PROJECT_DIR"
+
+          keytool -genkey -v -keystore my-upload-key.jks -alias appkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=ChargeGuard, OU=Dev, O=Org, L=City, S=State, C=IR"
+          KEYSTORE_PATH="$(pwd)/my-upload-key.jks"
+
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleRelease
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+              -Pandroid.injected.signing.store.password=123456 \
+              -Pandroid.injected.signing.key.alias=appkey \
+              -Pandroid.injected.signing.key.password=123456
           else
-            gradle assembleRelease
+            gradle assembleRelease \
+              -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+              -Pandroid.injected.signing.store.password=123456 \
+              -Pandroid.injected.signing.key.alias=appkey \
+              -Pandroid.injected.signing.key.password=123456
           fi
-
-      - name: Generate Keystore & Sign APK
-        run: |
-          keytool -genkey -v -keystore release.keystore -alias appkey -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=ChargeGuard, OU=Dev, O=Org, L=City, S=State, C=IR"
-          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
-          RAW_APK=$(find . -path "*/build/outputs/apk/release/*.apk" | head -n 1)
-          $BUILD_TOOLS/zipalign -p 4 "$RAW_APK" app-aligned.apk
-          $BUILD_TOOLS/apksigner sign --ks release.keystore --ks-pass pass:123456 --key-pass pass:123456 --out app-release-signed.apk app-aligned.apk
 
       - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
           name: app-release-signed
-          path: app-release-signed.apk
+          path: "**/build/outputs/apk/release/*.apk"
